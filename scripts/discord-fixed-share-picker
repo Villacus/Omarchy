@@ -1,0 +1,17 @@
+#!/bin/sh
+
+marker="$HOME/.cache/discord-fixed-share"
+fixed_output="DP-2"
+
+if [ -f "$marker" ]; then
+    now=$(date +%s)
+    created=$(stat -c %Y "$marker" 2>/dev/null || printf 0)
+    rm -f "$marker"
+
+    if [ "$created" -gt 0 ] && [ $((now - created)) -le 10 ]; then
+        printf '[SELECTION]/screen:%s\n' "$fixed_output"
+        exit 0
+    fi
+fi
+
+exec /usr/bin/hyprland-preview-share-picker "$@"
